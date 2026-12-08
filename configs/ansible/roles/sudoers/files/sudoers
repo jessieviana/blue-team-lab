@@ -1,0 +1,12 @@
+Defaults env_reset
+Defaults mail_badpass
+Defaults secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+User_Alias ADMINS = aluno, admin2
+User_Alias LDAPUSERS = %ldapadm
+Host_Alias LDAPHOSTS = linuxserver
+Cmnd_Alias LDAPCMDS = /usr/sbin/ldapaddgroup, /usr/sbin/ldapadduser, /usr/sbin/ldapaddusertogroup, /usr/sbin/ldapdeletegroup, /usr/sbin/ldapdeleteuser, /usr/sbin/ldapdeleteuserfromengroup, /usr/sbin/ldapmodifygroup, /usr/sbin/ldapmodifymachine, /usr/sbin/ldapmodifyuser, /usr/sbin/ldaprenamegroup, /usr/sbin/ldaprenameuser, /usr/sbin/ldapsetpasswd, /usr/sbin/ldapsetprimarygroup
+root    ALL=(ALL:ALL) ALL
+ansible ALL=(ALL:ALL) NOPASSWD: ALL
+ADMINS  ALL=(ALL:ALL) ALL
+LDAPUSERS LDAPHOSTS=(root) LDAPCMDS
+#includedir /etc/sudoers.d
